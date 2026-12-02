@@ -12,7 +12,12 @@ class lpError extends Error {
 
         if (response.message) {
             this.message = response.message;
-        } else if (response.errors && response.errors instanceof Array && response.errors.length && response.errors[0].message) {
+        } else if (
+            response.errors
+      && response.errors instanceof Array
+      && response.errors.length
+      && response.errors[0].message
+        ) {
             this.message = response.errors[0].message;
         }
 
@@ -25,7 +30,7 @@ class lpError extends Error {
 window.fetchJson = (url, options) => {
     const fetchOptions = {
         method: 'GET',
-        headers: {}
+        headers: {},
     };
 
     if (options) {
@@ -55,7 +60,7 @@ window.fetchJson = (url, options) => {
                         json,
                     });
                 })
-                .catch(err => reject(err));
+                .catch((err) => reject(err));
         });
     }
 
@@ -66,7 +71,10 @@ window.fetchJson = (url, options) => {
                 if (response.ok) {
                     return resolve(response.json);
                 }
-                if (response.status && (response.status === 401 || response.status === 403)) {
+                if (
+                    response.status
+          && (response.status === 401 || response.status === 403)
+                ) {
                     bus.$emit('unauthorized');
                     return;
                 }
@@ -78,7 +86,11 @@ window.fetchJson = (url, options) => {
                 return reject(new lpError(response));
             })
             .catch((err) => {
-                if (err && err instanceof TypeError && err.message === 'Failed to fetch') {
+                if (
+                    err
+          && err instanceof TypeError
+          && err.message === 'Failed to fetch'
+                ) {
                     err = {};
                 }
 
@@ -101,7 +113,7 @@ window.readCookie = function (name) {
 window.createCookie = function (name, value, days) {
     if (days) {
         const date = new Date();
-        date.setTime(date.getTime() + (days * 24 * 60 * 60 * 1000));
+        date.setTime(date.getTime() + days * 24 * 60 * 60 * 1000);
         var expires = `; expires=${date.toGMTString()}`;
     } else var expires = '';
     document.cookie = `${name}=${value}${expires}; path=/`;
